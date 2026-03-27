@@ -1,0 +1,9 @@
+__pycache__/
+
+processed/
+processed_2k/
+dataset/
+wandb/
+
+dataset_v1.zip
+env_setup.sh

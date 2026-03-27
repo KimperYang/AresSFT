@@ -1,0 +1,158 @@
+{
+  "sample_index": 0,
+  "turn_labels": [
+    {
+      "turn_index": 1,
+      "turn_role": "gpt",
+      "label_type": "assistant",
+      "gold_response": {
+        "type": "assistant",
+        "text": "To assist you with the cancellation request, I need to verify a few details:\n\n1. Your user ID.\n2. The reason for cancellation (change of plan, airline cancelled flight, or other reasons).\n\nPlease provide this information so I can check the eligibility for cancellation."
+      },
+      "candidate_responses": {
+        "low": {
+          "summary": "Sure, I can help with that. Could you please provide your user ID (the ID that\u2019s linked to your account) so I can verify the reservation and proceed with the cancellation?",
+          "cleaned": "Sure, I can help with that. Could you please provide your user ID (the ID that\u2019s linked to your account) so I can verify the reservation and proceed with the cancellation?"
+        },
+        "medium": {
+          "summary": "Sure, I can help with that. To proceed, could you please provide your user ID (the ID you use to log into our system)? Once I have that, I\u2019ll look up the reservation details for **0U4NPP** and confirm whether it can be cancelled.",
+          "cleaned": "Sure, I can help with that. To proceed, could you please provide your user ID (the ID you use to log into our system)? Once I have that, I\u2019ll look up the reservation details for **0U4NPP** and confirm whether it can be cancelled."
+        },
+        "high": {
+          "summary": "Sure, I can help with that. To proceed, could you please provide your user ID (the ID in your profile, e.g., \u201csara_doe_496\u201d) so I can look up the reservation details?",
+          "cleaned": "Sure, I can help with that. To proceed, could you please provide your user ID (the ID in your profile, e.g., \u201csara_doe_496\u201d) so I can look up the reservation details?"
+        }
+      },
+      "evaluation": {
+        "low": false,
+        "medium": false,
+        "high": false
+      },
+      "minimal_reasoning_effort_needed": "high"
+    },
+    {
+      "turn_index": 3,
+      "turn_role": "function_call",
+      "label_type": "function_call",
+      "gold_response": {
+        "type": "function_call",
+        "name": "get_reservation_details",
+        "arguments": {
+          "reservation_id": "0U4NPP"
+        },
+        "text": "FUNCTION_CALL name=get_reservation_details arguments={\"reservation_id\": \"0U4NPP\"}"
+      },
+      "candidate_responses": {
+        "low": {
+          "summary": "{\"summary\":\"User Amelia Rossi requests cancellation of past reservation 0U4NPP which has already landed. Policy states cannot cancel if any segment already used. Must transfer to human agent.\"}",
+          "cleaned": "{\"summary\":\"User Amelia Rossi requests cancellation of past reservation 0U4NPP which has already landed. Policy states cannot cancel if any segment already used. Must transfer to human agent.\"}"
+        },
+        "medium": {
+          "summary": "{\"reservation_id\":\"0U4NPP\"}",
+          "cleaned": "{\"reservation_id\":\"0U4NPP\"}"
+        },
+        "high": {
+          "summary": "{\"summary\":\"User wants to cancel reservation 0U4NPP from PHL to DEN. Flights have already landed, so cancellation is not possible. Transfer to human agent.\"}",
+          "cleaned": "{\"summary\":\"User wants to cancel reservation 0U4NPP from PHL to DEN. Flights have already landed, so cancellation is not possible. Transfer to human agent.\"}"
+        }
+      },
+      "evaluation": {
+        "low": false,
+        "medium": false,
+        "high": false
+      },
+      "minimal_reasoning_effort_needed": "high"
+    },
+    {
+      "turn_index": 5,
+      "turn_role": "function_call",
+      "label_type": "function_call",
+      "gold_response": {
+        "type": "function_call",
+        "name": "think",
+        "arguments": {
+          "thought": "The reservation 0U4NPP is for a round trip from PHL to DEN, with flights on May 9 and May 13, 2024. The flights have already been completed, and the user is requesting a cancellation for personal reasons. According to the policy, cancellations cannot be processed for flights that have already been flown, regardless of the reason. Therefore, I need to inform the user that this request cannot be fulfilled and offer to transfer them to a human agent if they need further assistance."
+        },
+        "text": "FUNCTION_CALL name=think arguments={\"thought\": \"The reservation 0U4NPP is for a round trip from PHL to DEN, with flights on May 9 and May 13, 2024. The flights have already been completed, and the user is requesting a cancellation for personal reasons. According to the policy, cancellations cannot be processed for flights that have already been flown, regardless of the reason. Therefore, I need to inform the user that this request cannot be fulfilled and offer to transfer them to a human agent if they need further assistance.\"}"
+      },
+      "candidate_responses": {
+        "low": {
+          "summary": "Your reservation **0U4NPP** (PHL\u202f\u2192\u202fDEN) has already completed both legs of the trip.  \nBecause the flights have landed, the airline\u2019s policy allows a cancellation only if you have travel insurance and the cancellation falls within the insurance coverage conditions. Your reservation includes travel insurance, so you are eligible to cancel.\n\nWould you like me to proceed with the cancellation? If you confirm, I\u2019ll submit the cancellation request.",
+          "cleaned": "Your reservation **0U4NPP** (PHL\u202f\u2192\u202fDEN) has already completed both legs of the trip.  \nBecause the flights have landed, the airline\u2019s policy allows a cancellation only if you have travel insurance and the cancellation falls within the insurance coverage conditions. Your reservation includes travel insurance, so you are eligible to cancel.\n\nWould you like me to proceed with the cancellation? If you confirm, I\u2019ll submit the cancellation request."
+        },
+        "medium": {
+          "summary": "{\"summary\":\"User requests cancellation of reservation 0U4NPP for flights that have already landed. Policy states cannot cancel if any segment already used. Must transfer to human agent.\"}",
+          "cleaned": "{\"summary\":\"User requests cancellation of reservation 0U4NPP for flights that have already landed. Policy states cannot cancel if any segment already used. Must transfer to human agent.\"}"
+        },
+        "high": {
+          "summary": "{\"summary\":\"User Amelia Rossi requests cancellation of reservation 0U4NPP (PHL to DEN). The reservation has already flown (both segments on 2024-05-09 and 2024-05-13). According to policy, cancellation is not allowed as the flight has already flown and the user is not within 24 hours of booking or airline cancelled. The user has travel insurance, but that does not allow cancellation for economy cabin. Therefore, the request cannot be processed by the agent and must be transferred to a human agent.\"}",
+          "cleaned": "{\"summary\":\"User Amelia Rossi requests cancellation of reservation 0U4NPP (PHL to DEN). The reservation has already flown (both segments on 2024-05-09 and 2024-05-13). According to policy, cancellation is not allowed as the flight has already flown and the user is not within 24 hours of booking or airline cancelled. The user has travel insurance, but that does not allow cancellation for economy cabin. Therefore, the request cannot be processed by the agent and must be transferred to a human agent.\"}"
+        }
+      },
+      "evaluation": {
+        "low": false,
+        "medium": false,
+        "high": false
+      },
+      "minimal_reasoning_effort_needed": "high"
+    },
+    {
+      "turn_index": 7,
+      "turn_role": "gpt",
+      "label_type": "assistant",
+      "gold_response": {
+        "type": "assistant",
+        "text": "Unfortunately, I cannot process a cancellation for flights that have already been completed, regardless of the reason. If you need further assistance or have any other questions, I can transfer you to a human agent. Please let me know how you would like to proceed."
+      },
+      "candidate_responses": {
+        "low": {
+          "summary": "I\u2019m sorry, but because both segments of your reservation have already flown, we can\u2019t process a cancellation for this trip. If you\u2019d like to discuss any other options or need further assistance, I can transfer you to a human agent.",
+          "cleaned": "I\u2019m sorry, but because both segments of your reservation have already flown, we can\u2019t process a cancellation for this trip. If you\u2019d like to discuss any other options or need further assistance, I can transfer you to a human agent."
+        },
+        "medium": {
+          "summary": "I\u2019m sorry, but the flights in reservation **0U4NPP** have already been completed. According to our cancellation policy, we can\u2019t cancel a reservation after the flight has taken off.  \n\nIf you\u2019d like to discuss any other options or need further assistance, I can transfer you to a human agent. Please let me know how you\u2019d like to proceed.",
+          "cleaned": "I\u2019m sorry, but the flights in reservation **0U4NPP** have already been completed. According to our cancellation policy, we can\u2019t cancel a reservation after the flight has taken off.  \n\nIf you\u2019d like to discuss any other options or need further assistance, I can transfer you to a human agent. Please let me know how you\u2019d like to proceed."
+        },
+        "high": {
+          "summary": "I\u2019m sorry, but the flights in reservation **0U4NPP** have already been completed. According to our cancellation policy, we can\u2019t cancel a reservation after the flight has taken off.  \n\nIf you\u2019d like to discuss any other options or need further assistance, I can transfer you to a human agent. Please let me know how you\u2019d like to proceed.",
+          "cleaned": "I\u2019m sorry, but the flights in reservation **0U4NPP** have already been completed. According to our cancellation policy, we can\u2019t cancel a reservation after the flight has taken off.  \n\nIf you\u2019d like to discuss any other options or need further assistance, I can transfer you to a human agent. Please let me know how you\u2019d like to proceed."
+        }
+      },
+      "evaluation": {
+        "low": true,
+        "medium": true,
+        "high": true
+      },
+      "minimal_reasoning_effort_needed": "low"
+    },
+    {
+      "turn_index": 9,
+      "turn_role": "gpt",
+      "label_type": "assistant",
+      "gold_response": {
+        "type": "assistant",
+        "text": "You're welcome! If you have any more questions in the future, feel free to reach out. Have a great day!"
+      },
+      "candidate_responses": {
+        "low": {
+          "summary": "You\u2019re welcome! If you have any other questions in the future, feel free to reach out. Have a great day!",
+          "cleaned": "You\u2019re welcome! If you have any other questions in the future, feel free to reach out. Have a great day!"
+        },
+        "medium": {
+          "summary": "I\u2019m glad I could help. If you have any other questions in the future, feel free to reach out. Have a great day!",
+          "cleaned": "I\u2019m glad I could help. If you have any other questions in the future, feel free to reach out. Have a great day!"
+        },
+        "high": {
+          "summary": "You\u2019re welcome! If you have any other questions in the future, feel free to reach out. Have a great day!",
+          "cleaned": "You\u2019re welcome! If you have any other questions in the future, feel free to reach out. Have a great day!"
+        }
+      },
+      "evaluation": {
+        "low": true,
+        "medium": false,
+        "high": true
+      },
+      "minimal_reasoning_effort_needed": "low"
+    }
+  ]
+}
